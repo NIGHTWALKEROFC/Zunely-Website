@@ -3,83 +3,155 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zunely - music for whatever mood you're in</title>
-  <meta name="description" content="Zunely is a free Android music app. Sign in with Google, pick your taste, and start listening.">
+  <title>Zunely - free music app for Android</title>
+  <meta name="description" content="Zunely is a free Android music app. Sign in with Google, pick your taste, build playlists and listen.">
+  <meta name="theme-color" content="#141210">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141210'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23e05a2b' stroke-width='3'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="logo" href="#"><i></i>Zunely</a>
-    <nav><a href="#inside">What's inside</a><a href="#how">How it works</a><a href="#maker">Maker</a><a href="#" class="dl-link">Download</a></nav>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html"><span class="dot"></span>Zunely</a>
+      <nav class="links">
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+        <a class="btn btn-sm dl-link" href="#">Download</a>
+      </nav>
+    </div>
   </header>
 
-  <section class="hero">
-    <div>
-      <small>Android &middot; free</small>
-      <h1>Press play.<br>Skip the noise.</h1>
-      <p>Zunely is a music app that learns what you like the first time you open it, then keeps your home screen full of it.</p>
-      <a class="btn dl-link" id="dl" href="#">Download for Android</a>
-      <a class="btn ghost" href="#inside">See what it does</a>
-      <div class="meta" id="ver"></div>
-    </div>
-    <div class="deck" aria-hidden="true">
-      <div class="row"><span class="n">01</span><span class="t">Night Drive</span><span class="d">3:42</span></div>
-      <div class="row on"><span class="n">02</span><span class="t">Slow Tape Hiss</span><span class="d">2:58</span></div>
-      <div class="row"><span class="n">03</span><span class="t">Loft Sessions</span><span class="d">4:11</span></div>
-      <div class="row"><span class="n">04</span><span class="t">Rain on Tin</span><span class="d">3:20</span></div>
-      <div class="bar"><b></b></div>
-    </div>
-  </section>
-
-  <section class="block" id="inside">
-    <div class="wrap" style="padding:0">
-      <h2>What's inside</h2>
-      <p class="lead">The basics done properly, nothing bolted on for show.</p>
-      <div class="list">
-        <div><b>01</b><span><h3>Sign in with Google</h3><p>One tap. No password to remember or reset.</p></span></div>
-        <div><b>02</b><span><h3>Built around your taste</h3><p>Pick genres and artists once. Home fills with songs to match, and you can change it anytime in Settings.</p></span></div>
-        <div><b>03</b><span><h3>Real player</h3><p>Background playback, lock-screen controls, queue, shuffle and repeat.</p></span></div>
-        <div><b>04</b><span><h3>Search</h3><p>Songs, artists and moods across open music catalogues.</p></span></div>
-        <div><b>05</b><span><h3>Liked songs</h3><p>Heart a track and it follows you to any phone you sign in on.</p></span></div>
-        <div><b>06</b><span><h3>Updates inside the app</h3><p>New versions download in the app with a progress bar. No store needed.</p></span></div>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Android &middot; Free</span>
+          <h1>Press play.<br>Skip the noise.</h1>
+          <p class="lead">Zunely learns what you like the first time you open it, then keeps your home screen full of it. No ads, no subscription.</p>
+          <div class="actions">
+            <a class="btn dl-link" href="#">Download for Android</a>
+            <a class="btn btn-line" href="#features">See what it does</a>
+          </div>
+          <p class="meta" id="ver"></p>
+        </div>
+        <div class="deck" aria-hidden="true">
+          <div class="deck-head"><span>NOW PLAYING</span><span>LOOP 01</span></div>
+          <div class="deck-row"><span class="n">01</span><span class="t">Night Drive</span><span class="d">3:42</span></div>
+          <div class="deck-row on"><span class="n">02</span><span class="t">Slow Tape Hiss</span><span class="d">2:58</span></div>
+          <div class="deck-row"><span class="n">03</span><span class="t">Loft Sessions</span><span class="d">4:11</span></div>
+          <div class="deck-row"><span class="n">04</span><span class="t">Rain on Tin</span><span class="d">3:20</span></div>
+          <div class="deck-bar"><span></span></div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="block" id="how">
-    <div class="wrap" style="padding:0">
-      <h2>Getting it on your phone</h2>
-      <p class="lead">Zunely isn't on the Play Store yet, so you install the APK yourself.</p>
-      <ol class="steps">
-        <li><strong>Download</strong> the APK with the button above.</li>
-        <li><strong>Open it.</strong> If Android asks, allow installs from your browser or file manager just this once.</li>
-        <li><strong>Sign in</strong> with Google, pick a few genres, and you're listening.</li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="block" id="maker" style="border:0">
-    <div class="wrap made" style="padding:0">
-      <div>
-        <h2>Made by one person</h2>
-        <p class="lead" style="margin:0">Designed and built by Mohammed Rinshan.</p>
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>What's inside</h2>
+          <p>The basics, done properly.</p>
+        </div>
+        <div class="grid-3">
+          <article class="tile"><span class="num">01</span><h3>Google sign-in</h3><p>One tap to get in. No password to remember or reset.</p></article>
+          <article class="tile"><span class="num">02</span><h3>Built around your taste</h3><p>Pick genres and artists once. Change them anytime in Settings.</p></article>
+          <article class="tile"><span class="num">03</span><h3>A proper player</h3><p>Background playback, lock-screen controls, shuffle and repeat.</p></article>
+          <article class="tile"><span class="num">04</span><h3>Search</h3><p>Songs, artists and moods across several open music catalogues.</p></article>
+          <article class="tile"><span class="num">05</span><h3>Playlists and likes</h3><p>Make playlists, heart songs, and find them on any phone you sign in on.</p></article>
+          <article class="tile"><span class="num">06</span><h3>In-app updates</h3><p>New versions download inside the app with a progress bar.</p></article>
+        </div>
       </div>
-      <p style="color:var(--muted);margin:0">
-        <a href="https://www.instagram.com/mohd.rinshann?bqrl=MWg4YW0xdDM1cGt3Ng==">@mohd.rinshann</a> (main)<br>
-        <a href="https://www.instagram.com/rinsh.aannn?cnvx=MTdzaXVodmkybjNpbw==">@rinsh.aannn</a> (personal)
-      </p>
-    </div>
-  </section>
+    </section>
 
-  <footer>
-    <span>&copy; <span id="yr"></span> Zunely. Music is streamed from Audius, Jamendo and Openverse; rights belong to the artists.</span>
-    <span><a href="privacy.html">Privacy &amp; disclaimer</a></span>
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head">
+          <h2>Get it on your phone</h2>
+          <p>Zunely is installed from an APK file. It takes about a minute.</p>
+        </div>
+        <div class="grid-3">
+          <article class="tile"><span class="num">STEP 1</span><h3>Download</h3><p>Tap the download button on this page.</p></article>
+          <article class="tile"><span class="num">STEP 2</span><h3>Open the file</h3><p>If Android asks, allow installs from your browser or file manager, just once.</p></article>
+          <article class="tile"><span class="num">STEP 3</span><h3>Sign in</h3><p>Continue with Google, pick a few genres, and start listening.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head"><h2>Questions</h2></div>
+        <div class="faq">
+          <details>
+            <summary>Is Zunely free?</summary>
+            <p>Yes. There are no ads and no subscription.</p>
+          </details>
+          <details>
+            <summary>Why does Android show a warning when I install?</summary>
+            <p>Android shows that for any app installed from outside the Play Store. Allow the install for your browser or file manager and continue.</p>
+          </details>
+          <details>
+            <summary>Where does the music come from?</summary>
+            <p>Songs are streamed from open services such as Audius, Jamendo and Openverse, so the catalogue is mostly independent and openly licensed music. Rights stay with the artists.</p>
+          </details>
+          <details>
+            <summary>What version of Android do I need?</summary>
+            <p>Android 8.0 or newer.</p>
+          </details>
+          <details>
+            <summary>How do I delete my data?</summary>
+            <p>Open Settings in the app and choose Delete account. Your profile, taste, liked songs and playlists are removed.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="maker">
+      <div class="container">
+        <div class="maker">
+          <div>
+            <h2>Made by Mohammed Rinshan</h2>
+            <p>Zunely is an independent project. Questions, bugs or ideas are welcome on Instagram.</p>
+          </div>
+          <div class="socials">
+            <a class="btn btn-line" href="https://www.instagram.com/mohd.rinshann?bqrl=MWg4YW0xdDM1cGt3Ng==" target="_blank" rel="noopener noreferrer">@mohd.rinshann</a>
+            <a class="btn btn-line" href="https://www.instagram.com/rinsh.aannn?cnvx=MTdzaXVodmkybjNpbw==" target="_blank" rel="noopener noreferrer">@rinsh.aannn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="foot">
+        <div>
+          <a class="brand" href="index.html"><span class="dot"></span>Zunely</a>
+          <p>A free music app for Android.</p>
+        </div>
+        <div>
+          <h4>App</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#install">Install</a></li>
+            <li><a class="dl-link" href="#">Download</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="privacy.html#terms">Terms of use</a></li>
+            <li><a href="privacy.html#disclaimer">Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="legal-line">&copy; <span id="yr"></span> Zunely. Music is streamed from third-party services and belongs to the artists. Not affiliated with Spotify or any other music company.</p>
+    </div>
   </footer>
-</div>
-<script type="module" src="js/landing.js"></script>
+  <script type="module" src="js/landing.js"></script>
 </body>
 </html>
