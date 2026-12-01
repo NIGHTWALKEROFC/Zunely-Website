@@ -1,6 +1,6 @@
 export const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  appId: "PASTE_WEB_APP_ID"
+  apiKey: "AIzaSyBtE9TfzMrcInyfmZDu9FnlHtNQDmDQnMs",
+  authDomain: "zunely-ec7bc.firebaseapp.com",
+  projectId: "zunely-ec7bc",
+  appId: "1:235653731528:web:08241957cbcf3be51b81fd"
 };
