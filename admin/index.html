@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Zunely admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="admin">
+
+<div id="login" class="login" hidden>
+  <a class="logo" href="../" style="margin-bottom:26px"><i></i>Zunely</a>
+  <h1>Admin sign in</h1>
+  <p>Email and password only.</p>
+  <label for="em">Email</label><input id="em" type="email" autocomplete="username">
+  <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+  <div class="err" id="lerr"></div>
+  <button class="btn" id="go" style="width:100%;margin-top:8px">Sign in</button>
+</div>
+
+<div id="app" class="app" hidden>
+  <aside class="side">
+    <a class="logo" href="../"><i></i>Zunely</a>
+    <button class="nav on" data-p="overview">Overview</button>
+    <button class="nav" data-p="notify">Announcements</button>
+    <button class="nav" data-p="update">App update</button>
+    <button class="nav" data-p="links">Website links</button>
+    <button class="nav" data-p="users">Users</button>
+    <div class="out"><button class="btn sm line" id="out">Sign out</button></div>
+  </aside>
+
+  <main>
+    <section class="panel on" id="p-overview">
+      <h1>Overview</h1>
+      <p class="sub">Refreshes every 30 seconds. "Active" means the app was open in the last 6 minutes.</p>
+      <div class="stats">
+        <div class="stat live"><span>Active now</span><strong id="s-now">-</strong></div>
+        <div class="stat"><span>Active today</span><strong id="s-today">-</strong></div>
+        <div class="stat"><span>New today</span><strong id="s-new">-</strong></div>
+        <div class="stat"><span>Total users</span><strong id="s-total">-</strong></div>
+      </div>
+    </section>
+
+    <section class="panel" id="p-notify">
+      <h1>Announcements</h1>
+      <p class="sub">Shows as a popup the next time each user opens the app. Only the newest active one is shown, once per user.</p>
+      <div class="card">
+        <label for="n-title" style="margin-top:0">Title</label><input id="n-title" maxlength="80">
+        <label for="n-body">Message</label><textarea id="n-body" maxlength="600"></textarea>
+        <label for="n-bl">Button label (optional)</label><input id="n-bl" maxlength="24" placeholder="Learn more">
+        <label for="n-bu">Button link (optional)</label><input id="n-bu" placeholder="https://">
+        <p style="margin:18px 0 0"><button class="btn sm" id="n-send">Send popup</button><span class="ok" id="n-ok"></span></p>
+      </div>
+      <div class="card"><h3>Recent</h3><table><tbody id="n-list"></tbody></table></div>
+    </section>
+
+    <section class="panel" id="p-update">
+      <h1>App update</h1>
+      <p class="sub">Push a new version to every user. Version code must match the number after + in pubspec.yaml of the new build.</p>
+      <div class="card">
+        <label for="u-name" style="margin-top:0">Version name</label><input id="u-name" placeholder="1.0.1">
+        <label for="u-code">Version code</label><input id="u-code" type="number" placeholder="2">
+        <label for="u-url">APK direct link (GitHub release asset)</label><input id="u-url" placeholder="https://github.com/you/zunely-app/releases/download/v1.0.1/app-release.apk">
+        <label for="u-log">Changelog</label><textarea id="u-log" placeholder="- Faster search&#10;- Bug fixes"></textarea>
+        <div class="chk"><input type="checkbox" id="u-force"><label for="u-force">Force update (users can't dismiss the dialog)</label></div>
+        <p style="margin:18px 0 0"><button class="btn sm" id="u-save">Publish update</button><span class="ok" id="u-ok"></span></p>
+      </div>
+    </section>
+
+    <section class="panel" id="p-links">
+      <h1>Website links</h1>
+      <p class="sub">Changes the download button on the public website straight away.</p>
+      <div class="card">
+        <label for="l-dl" style="margin-top:0">Download button link</label><input id="l-dl" placeholder="https://...">
+        <p class="hint">Tip: use the same APK link as your latest update, or a Releases page link.</p>
+        <p style="margin:18px 0 0"><button class="btn sm" id="l-save">Save link</button><span class="ok" id="l-ok"></span></p>
+      </div>
+    </section>
+
+    <section class="panel" id="p-users">
+      <h1>Users</h1>
+      <p class="sub">25 newest sign-ups.</p>
+      <div class="card"><table>
+        <thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Last seen</th></tr></thead>
+        <tbody id="u-list"></tbody>
+      </table></div>
+    </section>
+  </main>
+</div>
+
+<script type="module" src="../js/admin.js"></script>
+</body>
+</html>
