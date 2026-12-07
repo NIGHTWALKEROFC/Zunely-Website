@@ -231,14 +231,16 @@ async function loadLinks() {
   try {
     const s = (await getDoc(doc(db, "config/site"))).data();
     $("l-dl").value = (s && s.downloadUrl) || "";
+    $("l-site").value = (s && s.websiteUrl) || "";
   } catch { }
 }
 
 $("l-save").addEventListener("click", async () => {
   const downloadUrl = $("l-dl").value.trim();
-  if (downloadUrl && !isHttps(downloadUrl)) return say("l-msg", "The link must start with https://");
+  const websiteUrl = $("l-site").value.trim();
+  if ((downloadUrl && !isHttps(downloadUrl)) || (websiteUrl && !isHttps(websiteUrl))) return say("l-msg", "Links must start with https://");
   try {
-    await setDoc(doc(db, "config/site"), { downloadUrl, updatedAt: serverTimestamp() }, { merge: true });
+    await setDoc(doc(db, "config/site"), { downloadUrl, websiteUrl, updatedAt: serverTimestamp() }, { merge: true });
     say("l-msg", "Saved.", true);
   } catch {
     say("l-msg", "Could not save. Check your connection.");

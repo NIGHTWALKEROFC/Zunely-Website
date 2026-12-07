@@ -13,9 +13,10 @@ service cloud.firestore {
     }
 
     function validUser(d) {
-      return d.keys().hasOnly(['name', 'email', 'photo', 'genres', 'artists', 'onboarded', 'createdAt', 'lastActive', 'appVersion'])
+      return d.keys().hasOnly(['name', 'email', 'photo', 'genres', 'languages', 'artists', 'onboarded', 'createdAt', 'lastActive', 'appVersion'])
         && d.name is string && d.name.size() <= 60
-        && d.genres is list && d.genres.size() <= 30
+        && d.genres is list && d.genres.size() <= 40
+        && (!('languages' in d) || (d.languages is list && d.languages.size() <= 20))
         && d.artists is list && d.artists.size() <= 60;
     }
 
