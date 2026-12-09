@@ -1,20 +1,23 @@
-# Zunely website and admin panel
+# Zunely website
 
-Static site for GitHub Pages. No build step, no GitHub Actions.
+The home page for the Zunely music app, laid out like a store listing: icon and install button, facts, screenshots, about, features, what's new, data safety, questions, donate and developer links.
 
-- `index.html` public site
-- `privacy.html` privacy policy, terms, disclaimer
-- `admin/index.html` admin panel (email and password only)
-- `firestore.rules` rules for the whole Firebase project
+## What's on the site
 
-## Setup
+- **Home page** with the install button, which always points to the latest APK.
+- **Privacy, terms and disclaimer** page for the app.
+- **Donate** box with quick amounts and a field for any amount. It opens the visitor's UPI app.
+- **Share page** (`open.html`) that opens a shared playlist in the app and offers the download if the app is not installed.
+- **Admin page** for the developer to publish a new version, set a required update, and change the download and website links without touching code.
 
-1. Firebase > Project settings > Add app > Web. Put the config in `js/firebase-config.js`.
-2. Authentication > Sign-in method > enable **Email/Password**. Authentication > Users > Add user with your admin email and a strong password.
-3. Authentication > Settings > User actions: turn off account creation, so nobody can register new email accounts.
-4. Firestore > Rules: paste `firestore.rules` (the admin email in it must match your admin user) and Publish.
-5. GitHub > Settings > Pages > Deploy from branch `main` / root. Add `<you>.github.io` in Authentication > Settings > Authorized domains.
-6. Google Cloud console > APIs & Services > Credentials > the Browser API key > restrict it to your `github.io` site address.
-7. Open `/admin/`, sign in, fill in **App update** and **Website links**.
+## One page, many apps
 
-The admin page signs out after 20 minutes of inactivity and when the tab closes. Access is enforced by the Firestore rules, not by the page.
+Everything on the page is read from a single file, `js/site.config.js`: name, tagline, icon, colours, screenshots, features, what's new, FAQ, developer links, donate details and a "more apps" list. Using the same layout for another project means swapping that file, the icon and the screenshots.
+
+## Built with
+
+Plain HTML, CSS and JavaScript, with Firebase for the version and download link.
+
+## Developer
+
+Made by Mohammed Rinshan. https://nightwalker0.blogspot.com/?m=1

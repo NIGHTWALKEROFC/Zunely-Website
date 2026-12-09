@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open in Zunely</title>
+  <meta name="theme-color" content="#09090b">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <main class="wrap" style="min-height:100vh;display:grid;place-items:center;text-align:center">
+    <div>
+      <img data-icon alt="" style="width:96px;height:96px;border-radius:24px;margin:0 auto 22px">
+      <h1 style="margin:0 0 8px;font-size:30px;letter-spacing:-0.8px">A friend shared a playlist</h1>
+      <p style="color:var(--muted);max-width:42ch;margin:0 auto 24px">Open it in Zunely to play it or save a copy to your library.</p>
+      <div class="cta" style="justify-content:center">
+        <a class="btn" id="open" href="#">Open in Zunely</a>
+        <a class="btn btn-line dl-link" href="#">Get the app</a>
+      </div>
+      <p class="meta" id="code"></p>
+    </div>
+  </main>
+  <script type="module" src="js/render.js"></script>
+  <script>
+    (function () {
+      var id = new URLSearchParams(location.search).get("p") || "";
+      id = id.replace(/[^A-Za-z0-9]/g, "");
+      var link = "zunely://p/" + id;
+      var open = document.getElementById("open");
+      open.href = link;
+      if (id) {
+        document.getElementById("code").textContent = "Code: " + id;
+        setTimeout(function () { location.href = link; }, 350);
+      } else {
+        open.setAttribute("aria-disabled", "true");
+      }
+    })();
+  </script>
+</body>
+</html>

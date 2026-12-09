@@ -32,6 +32,14 @@ service cloud.firestore {
         allow read, write: if signedIn() && request.auth.uid == uid;
       }
 
+      match /data/{docId} {
+        allow read, delete: if signedIn() && request.auth.uid == uid;
+        allow create, update: if signedIn() && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['blob', 'ts'])
+          && request.resource.data.blob is string
+          && request.resource.data.blob.size() <= 60000;
+      }
+
       match /playlists/{playlistId} {
         allow read, delete: if signedIn() && request.auth.uid == uid;
         allow create, update: if signedIn() && request.auth.uid == uid
@@ -40,6 +48,17 @@ service cloud.firestore {
           && request.resource.data.tracks is list
           && request.resource.data.tracks.size() <= 500;
       }
+    }
+
+    match /shared/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.tracks is list
+        && request.resource.data.tracks.size() <= 150;
+      allow update, delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
     }
 
     match /config/{docId} {
