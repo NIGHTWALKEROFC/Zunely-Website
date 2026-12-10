@@ -34,12 +34,13 @@ export const site = {
     { title: "Lyrics", text: "Synced lyrics that follow the song, with a tap to jump to any line." },
     { title: "Offline mode", text: "Songs you play are saved on your phone and ready when you lose signal." },
     { title: "Build a playlist", text: "Choose languages, genres and size, and Zunely puts the playlist together." },
-    { title: "Import and share", text: "Bring playlists over from Spotify or YouTube, and share yours with a link." },
+    { title: "Import and share", text: "Bring playlists over from other music apps, and share yours with a link." },
     { title: "Follow artists", text: "Follow the artists you love and get their new releases on your home screen." },
     { title: "Resume anywhere", text: "Reopen the app and carry on from the exact second you stopped." }
   ],
   whatsNew: [
-    "Import playlists from Spotify and YouTube",
+    "Smart playlists that update themselves",
+    "Import playlists from other music apps",
     "Share songs as a card and playlists as a link",
     "Follow artists and see their new releases",
     "Resume where you left off, plus a better queue",
