@@ -31,6 +31,7 @@ fill("facts", site.facts.map((f) => `<div class="fact"><strong>${esc(f.top)}</st
 fill("tags", site.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join(""));
 fill("shots", site.screenshots.map((s) => `<img src="${esc(s.src)}" alt="${esc(s.alt)}" loading="lazy">`).join(""));
 fill("about-text", site.about.map((p) => `<p>${esc(p)}</p>`).join(""));
+fill("steps", site.steps.map((st, i) => `<article class="feature"><h3><span class="step-no">${i + 1}</span>${esc(st.title)}</h3><p>${esc(st.text)}</p></article>`).join(""));
 fill("features", site.features.map((f) => `<article class="feature"><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></article>`).join(""));
 fill("whatsnew", site.whatsNew.map((p) => `<li>${esc(p)}</li>`).join(""));
 fill("safety", site.dataSafety.map((p) => `<li>${esc(p)}</li>`).join(""));

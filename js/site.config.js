@@ -54,6 +54,12 @@ export const site = {
     "Offline songs stay on your device.",
     "You can delete your account and all saved data from Settings."
   ],
+  steps: [
+    { title: "Download", text: "Tap Install and download the app file to your phone." },
+    { title: "Allow the install", text: "When Android asks, allow installs from your browser or file manager. This is needed once." },
+    { title: "Sign in", text: "Continue with Google. It takes a few seconds." },
+    { title: "Pick your taste", text: "Choose languages, genres and artists, and your home screen is ready." }
+  ],
   moreApps: [],
   donate: {
     upi: "9744250740@fam",
