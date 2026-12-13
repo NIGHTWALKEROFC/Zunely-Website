@@ -13,7 +13,7 @@ service cloud.firestore {
     }
 
     function validUser(d) {
-      return d.keys().hasOnly(['name', 'email', 'photo', 'genres', 'languages', 'artists', 'onboarded', 'createdAt', 'lastActive', 'appVersion'])
+      return d.keys().hasOnly(['name', 'email', 'photo', 'genres', 'languages', 'artists', 'onboarded', 'createdAt', 'lastActive', 'appVersion', 'refCode', 'referredBy', 'collabIds'])
         && d.name is string && d.name.size() <= 60
         && d.genres is list && d.genres.size() <= 40
         && (!('languages' in d) || (d.languages is list && d.languages.size() <= 20))
@@ -25,7 +25,9 @@ service cloud.firestore {
       allow create: if signedIn() && request.auth.uid == uid && validUser(request.resource.data);
       allow update: if signedIn() && request.auth.uid == uid
         && validUser(request.resource.data)
-        && request.resource.data.createdAt == resource.data.createdAt;
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (!('refCode' in resource.data) || request.resource.data.refCode == resource.data.refCode)
+        && (!('referredBy' in resource.data) || request.resource.data.referredBy == resource.data.referredBy);
       allow delete: if signedIn() && request.auth.uid == uid;
 
       match /likes/{trackId} {
@@ -46,7 +48,9 @@ service cloud.firestore {
           && request.resource.data.name is string
           && request.resource.data.name.size() <= 60
           && request.resource.data.tracks is list
-          && request.resource.data.tracks.size() <= 500;
+          && request.resource.data.tracks.size() <= 500
+          && (!('folder' in request.resource.data) || (request.resource.data.folder is string && request.resource.data.folder.size() <= 40))
+          && (!('pinned' in request.resource.data) || request.resource.data.pinned is bool);
       }
     }
 
@@ -54,6 +58,7 @@ service cloud.firestore {
       allow get: if signedIn();
       allow list: if signedIn() && resource.data.ownerUid == request.auth.uid;
       allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['ownerUid', 'name', 'tracks', 'createdAt'])
         && request.resource.data.ownerUid == request.auth.uid
         && request.resource.data.name is string
         && request.resource.data.name.size() <= 60
@@ -67,9 +72,103 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    match /announcements/{id} {
-      allow read: if signedIn();
-      allow write: if isAdmin();
+    function inviteOk(id) {
+      let t = /databases/$(database)/documents/collabs/$(id)/invites/$(request.resource.data.joinToken);
+      return exists(t)
+        && get(t).data.expiresAt > request.time
+        && (get(t).data.mode != 'once' || (get(t).data.used == false && getAfter(t).data.used == true));
+    }
+
+    match /collabs/{id} {
+      allow get: if signedIn() && request.auth.uid in resource.data.members;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['ownerUid', 'name', 'members', 'tracks', 'createdAt', 'updatedAt'])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.members.keys().hasOnly([request.auth.uid])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.tracks is list
+        && request.resource.data.tracks.size() <= 300;
+      allow update: if signedIn() && (
+        (request.auth.uid in resource.data.members
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tracks', 'name', 'updatedAt', 'joinToken'])
+          && !('joinToken' in request.resource.data)
+          && request.resource.data.name is string
+          && request.resource.data.name.size() <= 60
+          && request.resource.data.tracks is list
+          && request.resource.data.tracks.size() <= 300)
+        || (resource.data.ownerUid == request.auth.uid
+          && request.resource.data.ownerUid == resource.data.ownerUid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
+          && request.resource.data.members.keys().hasAll([resource.data.ownerUid]))
+        || (request.auth.uid in resource.data.members
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
+          && request.resource.data.members.diff(resource.data.members).removedKeys().hasOnly([request.auth.uid])
+          && request.resource.data.members.diff(resource.data.members).addedKeys().size() == 0)
+        || (!(request.auth.uid in resource.data.members)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'joinToken'])
+          && request.resource.data.members.diff(resource.data.members).addedKeys().hasOnly([request.auth.uid])
+          && request.resource.data.members.diff(resource.data.members).removedKeys().size() == 0
+          && request.resource.data.members.diff(resource.data.members).changedKeys().size() == 0
+          && request.resource.data.members.keys().size() <= 20
+          && request.resource.data.members[request.auth.uid] is string
+          && request.resource.data.members[request.auth.uid].size() <= 30
+          && inviteOk(id))
+      );
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+
+      match /invites/{token} {
+        allow get: if signedIn();
+        allow create: if signedIn()
+          && get(/databases/$(database)/documents/collabs/$(id)).data.ownerUid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['mode', 'expiresAt', 'used'])
+          && request.resource.data.mode in ['once', 'multi']
+          && request.resource.data.expiresAt is timestamp
+          && request.resource.data.used == false;
+        allow delete: if signedIn()
+          && get(/databases/$(database)/documents/collabs/$(id)).data.ownerUid == request.auth.uid;
+        allow update: if signedIn()
+          && resource.data.mode == 'once'
+          && resource.data.used == false
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used'])
+          && request.resource.data.used == true
+          && request.auth.uid in getAfter(/databases/$(database)/documents/collabs/$(id)).data.members
+          && !(request.auth.uid in get(/databases/$(database)/documents/collabs/$(id)).data.members);
+      }
+
+      match /private/{docId} {
+        allow read, write: if signedIn()
+          && get(/databases/$(database)/documents/collabs/$(id)).data.ownerUid == request.auth.uid;
+      }
+    }
+
+    match /stats/{docId} {
+      allow read: if isAdmin();
+      allow create: if signedIn() && docId == 'versions'
+        && request.resource.data.keys().hasOnly(['counts'])
+        && request.resource.data.counts is map
+        && request.resource.data.counts.keys().size() <= 2;
+      allow update: if signedIn() && docId == 'versions'
+        && request.resource.data.keys().hasOnly(['counts'])
+        && request.resource.data.counts is map
+        && request.resource.data.counts.keys().size() <= 80
+        && request.resource.data.counts.diff(resource.data.counts).affectedKeys().size() <= 2;
+    }
+
+    match /referrals/{code} {
+      allow read: if signedIn() && (resource.data.owner == request.auth.uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['owner', 'count'])
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.count == 0
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.refCode == code;
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count'])
+        && request.resource.data.count == resource.data.count + 1
+        && resource.data.owner != request.auth.uid
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.referredBy == code
+        && !('referredBy' in get(/databases/$(database)/documents/users/$(request.auth.uid)).data);
     }
   }
 }

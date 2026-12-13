@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Open in Zunely</title>
-  <meta name="theme-color" content="#09090b">
+  <meta name="theme-color" content="#0d0d0f">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -27,13 +27,16 @@
   <script type="module" src="js/render.js"></script>
   <script>
     (function () {
-      var id = new URLSearchParams(location.search).get("p") || "";
-      id = id.replace(/[^A-Za-z0-9]/g, "");
-      var link = "zunely://p/" + id;
+      var q = new URLSearchParams(location.search);
+      var clean = function (v) { return (v || "").replace(/[^A-Za-z0-9]/g, ""); };
+      var c = clean(q.get("c"));
+      var t = clean(q.get("t"));
+      var id = clean(q.get("p"));
+      var link = c && t ? "zunely://c/" + c + "/" + t : "zunely://p/" + id;
       var open = document.getElementById("open");
       open.href = link;
-      if (id) {
-        document.getElementById("code").textContent = "Code: " + id;
+      if ((c && t) || id) {
+        document.getElementById("code").textContent = c && t ? "Code: " + c + "." + t : "Code: " + id;
         setTimeout(function () { location.href = link; }, 350);
       } else {
         open.setAttribute("aria-disabled", "true");

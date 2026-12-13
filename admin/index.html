@@ -3,135 +3,113 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src https://fonts.gstatic.com; connect-src https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com; frame-src https://*.firebaseapp.com https://*.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#141210">
-  <title>Zunely admin</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141210'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23e05a2b' stroke-width='3'/%3E%3C/svg%3E">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0d0d0f">
+  <title>Zunely dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="../logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
 </head>
-<body class="admin">
-
-  <div id="checking" class="gate"><div class="spinner" role="status" aria-label="Loading"></div></div>
-
-  <div id="login" class="gate" hidden>
-    <form id="login-form" class="login-card" autocomplete="on">
-      <span class="brand"><span class="dot"></span>Zunely</span>
-      <h1>Admin sign in</h1>
-      <p class="sub">Email and password only.</p>
-      <label for="em">Email</label>
-      <input id="em" type="email" autocomplete="username" required>
-      <label for="pw">Password</label>
-      <input id="pw" type="password" autocomplete="current-password" required>
-      <p id="lerr" class="msg err" role="alert"></p>
-      <button id="go" class="btn" type="submit">Sign in</button>
-    </form>
+<body>
+  <div id="login" class="card login hidden">
+    <h2>Zunely dashboard</h2>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username">
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password">
+    <div class="actions"><button id="signin">Sign in</button></div>
+    <div class="msg bad" id="login-msg"></div>
   </div>
 
-  <div id="app" class="shell" hidden>
-    <aside class="side">
-      <span class="brand"><span class="dot"></span>Zunely</span>
-      <button class="tab on" data-p="overview">Overview</button>
-      <button class="tab" data-p="notify">Announcements</button>
-      <button class="tab" data-p="update">App update</button>
-      <button class="tab" data-p="links">Website links</button>
-      <button class="tab" data-p="users">Users</button>
-      <span class="spacer"></span>
-      <button class="btn btn-sm btn-line" id="out" type="button">Sign out</button>
-    </aside>
+  <div id="app" class="hidden">
+    <header>
+      <img src="../logo.svg" alt="">
+      <h1>Zunely dashboard</h1>
+      <span class="who" id="who"></span>
+      <button class="ghost" id="refresh">Refresh</button>
+      <button class="ghost" id="signout">Sign out</button>
+    </header>
+    <main>
+      <div class="grid">
+        <div class="stat live" style="--i:0"><b id="s-live">-</b><span>Live now (last 12 min)</span></div>
+        <div class="stat" style="--i:1"><b id="s-today">-</b><span>Active today</span></div>
+        <div class="stat" style="--i:2"><b id="s-week">-</b><span>Active, last 7 days</span></div>
+        <div class="stat" style="--i:3"><b id="s-new">-</b><span>New today</span></div>
+        <div class="stat" style="--i:4"><b id="s-month">-</b><span>Active, last 30 days</span></div>
+        <div class="stat" style="--i:5"><b id="s-total">-</b><span>Total users</span></div>
+      </div>
 
-    <main class="main">
-      <section class="panel on" id="p-overview">
-        <h1>Overview</h1>
-        <p class="sub">Refreshes every 30 seconds. Active means the app was open in the last 6 minutes.</p>
-        <div class="stats">
-          <div class="stat live"><span>Active now</span><strong id="s-now">-</strong></div>
-          <div class="stat"><span>Active today</span><strong id="s-today">-</strong></div>
-          <div class="stat"><span>New today</span><strong id="s-new">-</strong></div>
-          <div class="stat"><span>Total users</span><strong id="s-total">-</strong></div>
+      <div class="cols">
+        <div class="card" style="--i:6">
+          <h2>App versions</h2>
+          <div class="bars" id="b-ver"></div>
+          <p class="note" id="v-note"></p>
         </div>
-      </section>
+        <div class="card" style="--i:7">
+          <h2>Top referrers</h2>
+          <p class="note">Loads only when you ask, so it costs nothing until then.</p>
+          <div class="bars" id="b-ref"></div>
+          <div class="actions"><button class="ghost" id="r-load">Load top 10</button></div>
+        </div>
+      </div>
 
-      <section class="panel" id="p-notify">
-        <h1>Announcements</h1>
-        <p class="sub">Shown as a popup the next time each user opens the app. Only the newest live one is shown, once per user.</p>
-        <div class="card">
-          <label for="n-title">Title</label>
-          <input id="n-title" type="text" maxlength="80">
-          <label for="n-body">Message</label>
-          <textarea id="n-body" maxlength="600"></textarea>
-          <label for="n-bl">Button label (optional)</label>
-          <input id="n-bl" type="text" maxlength="24" placeholder="Learn more">
-          <label for="n-bu">Button link (optional)</label>
-          <input id="n-bu" type="url" placeholder="https://">
-          <div class="card-actions">
-            <button class="btn btn-sm" id="n-send" type="button">Send popup</button>
-            <span class="msg" id="n-msg"></span>
-          </div>
+      <div class="card" style="--i:8">
+        <h2>App update</h2>
+        <p class="note">Users get a pop-up with Download and Later. The same link is used by the Install button on the website.</p>
+        <div class="row">
+          <div><label for="u-name">Version name (like 1.1.0)</label><input type="text" id="u-name" maxlength="20" placeholder="1.1.0"></div>
+          <div><label for="u-code">Version code (the number after + in pubspec)</label><input type="number" id="u-code" min="1"></div>
         </div>
-        <div class="card">
-          <h3>Recent</h3>
-          <div class="table-wrap"><table><tbody id="n-list"></tbody></table></div>
+        <label for="u-notes">What's new (one line per change)</label><textarea id="u-notes" maxlength="800"></textarea>
+        <label for="u-url">Download link (https)</label><input type="url" id="u-url" placeholder="https://">
+        <label for="u-sha">SHA-256 of the APK</label><input type="text" class="mono" id="u-sha" maxlength="64" placeholder="64 letters and numbers" spellcheck="false" autocomplete="off">
+        <label class="check"><input type="checkbox" id="u-force"> Force update (users cannot use the app until they update)</label>
+        <div class="actions">
+          <button id="u-publish">Publish update</button>
+          <button class="ghost" id="u-links">Save link only</button>
+          <button class="warn" id="u-forceon">Force update now</button>
+          <button class="ghost" id="u-forceoff">Remove force</button>
+          <button class="warn" id="u-remove">Remove update</button>
         </div>
-      </section>
+        <div class="msg" id="u-out"></div>
+        <p class="note" id="u-current"></p>
+      </div>
 
-      <section class="panel" id="p-update">
-        <h1>App update</h1>
-        <p class="sub">Version code must match the number after + in pubspec.yaml of the new build.</p>
-        <div class="card">
-          <label for="u-name">Version name</label>
-          <input id="u-name" type="text" placeholder="1.0.1">
-          <label for="u-code">Version code</label>
-          <input id="u-code" type="number" min="1" placeholder="2">
-          <label for="u-url">APK direct link</label>
-          <input id="u-url" type="url" placeholder="https://github.com/you/repo/releases/download/v1.0.1/app-release.apk">
-          <label for="u-log">Changelog</label>
-          <textarea id="u-log"></textarea>
-          <div class="check">
-            <input type="checkbox" id="u-force">
-            <label for="u-force">Required update (users can't dismiss the dialog)</label>
-          </div>
-          <div class="card-actions">
-            <button class="btn btn-sm" id="u-save" type="button">Publish update</button>
-            <span class="msg" id="u-msg"></span>
-          </div>
-        </div>
-      </section>
+      <div class="card" style="--i:9">
+        <h2>Maintenance mode</h2>
+        <p class="note">When on, everybody who opens the app sees this message and cannot use it until you switch it off.</p>
+        <label class="check"><input type="checkbox" id="m-on"> Maintenance mode is on</label>
+        <label for="m-title">Title</label><input type="text" id="m-title" maxlength="80" placeholder="We will be right back">
+        <label for="m-msg">Message</label><textarea id="m-msg" maxlength="400" placeholder="Zunely is being updated. Please try again in a little while."></textarea>
+        <div class="actions"><button id="m-save">Save</button></div>
+        <div class="msg" id="m-out"></div>
+      </div>
 
-      <section class="panel" id="p-links">
-        <h1>Website links</h1>
-        <p class="sub">Changes the download buttons on the public website straight away.</p>
-        <div class="card">
-          <label for="l-dl">Download button link</label>
-          <input id="l-dl" type="url" placeholder="https://">
-          <p class="hint">Leave empty to use the APK link from App update.</p>
-          <label for="l-site">Website address</label>
-          <input id="l-site" type="url" placeholder="https://you.github.io/zunely-website/">
-          <p class="hint">Shown in the app under Settings &gt; About.</p>
-          <div class="card-actions">
-            <button class="btn btn-sm" id="l-save" type="button">Save links</button>
-            <span class="msg" id="l-msg"></span>
-          </div>
+      <div class="card" style="--i:10">
+        <h2>Send a message</h2>
+        <p class="note">Shown once to each user the next time they open the app.</p>
+        <label for="a-title">Title</label><input type="text" id="a-title" maxlength="80">
+        <label for="a-msg">Message</label><textarea id="a-msg" maxlength="500"></textarea>
+        <div class="row">
+          <div><label for="a-btn">Button text (optional)</label><input type="text" id="a-btn" maxlength="30" placeholder="Update now"></div>
+          <div><label for="a-url">Button link (https)</label><input type="url" id="a-url" placeholder="https://"></div>
         </div>
-      </section>
-
-      <section class="panel" id="p-users">
-        <h1>Users</h1>
-        <p class="sub">The 25 newest sign-ups.</p>
-        <div class="card">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Last seen</th></tr></thead>
-              <tbody id="u-list"></tbody>
-            </table>
-          </div>
+        <div class="row3">
+          <div><label for="a-exp">Expires after (hours, 0 = never)</label><input type="number" id="a-exp" min="0" value="48"></div>
+          <div><label for="a-min">Only versions from (code)</label><input type="number" id="a-min" min="0" value="0"></div>
+          <div><label for="a-max">Only versions up to (code)</label><input type="number" id="a-max" min="0" value="0"></div>
         </div>
-      </section>
+        <label class="check"><input type="checkbox" id="a-dismiss" checked> Users can close it without pressing the button</label>
+        <div class="actions"><button id="a-send">Send to users</button><button class="warn" id="a-clear">Remove current message</button></div>
+        <div class="msg" id="a-out"></div>
+        <p class="note" id="a-current"></p>
+      </div>
     </main>
   </div>
-
   <script type="module" src="../js/admin.js"></script>
 </body>
 </html>

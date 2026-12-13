@@ -13,8 +13,6 @@ const isHttps = (v) => {
   }
 };
 
-document.documentElement.style.setProperty("--accent", site.accent);
-document.documentElement.style.setProperty("--accent2", site.accent2);
 document.title = site.name + " - " + site.tagline;
 document.querySelectorAll("[data-name]").forEach((el) => (el.textContent = site.name));
 document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
@@ -110,26 +108,91 @@ if (share) {
   });
 }
 
+const ref = (new URLSearchParams(location.search).get("ref") || "").toUpperCase().replace(/[^A-Z2-9]/g, "").slice(0, 8);
+if (ref.length === 8) sessionStorage.setItem("zref", ref);
+
+function stash(key, loader) {
+  try {
+    const raw = sessionStorage.getItem(key);
+    if (raw) {
+      const hit = JSON.parse(raw);
+      if (Date.now() - hit.t < 10 * 60e3) return Promise.resolve(hit.v);
+    }
+  } catch {}
+  return loader().then((v) => {
+    try {
+      sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), v }));
+    } catch {}
+    return v;
+  });
+}
+
+const database = () => getFirestore(initializeApp(firebaseConfig));
+
+function lines(text) {
+  return String(text || "")
+    .split("\n")
+    .map((l) => l.trim().replace(/^[-*]\s*/, ""))
+    .filter(Boolean);
+}
+
 async function remote() {
   try {
-    const db = getFirestore(initializeApp(firebaseConfig));
-    const [siteDoc, appDoc] = await Promise.all([getDoc(doc(db, "config/site")), getDoc(doc(db, "config/app"))]);
-    const s = siteDoc.data() || {};
-    const a = appDoc.data() || {};
-    const url = [s.downloadUrl, a.apkUrl].find(isHttps);
+    const a = await stash("zcfg", async () => ((await getDoc(doc(database(), "config/app"))).data() || {}));
+    const url = isHttps(a.updUrl) ? a.updUrl : "";
     document.querySelectorAll(".dl-link").forEach((el) => {
-      if (url) el.href = url;
-      else el.setAttribute("aria-disabled", "true");
+      if (url) {
+        el.href = url;
+        el.addEventListener("click", () => {
+          const code = sessionStorage.getItem("zref");
+          if (code && navigator.clipboard) navigator.clipboard.writeText("zunely-ref:" + code).catch(() => {});
+        });
+      } else {
+        el.setAttribute("aria-disabled", "true");
+      }
     });
-    if (a.versionName) {
+    if (a.updName) {
       const v = $("ver");
-      if (v) v.textContent = "Version " + a.versionName;
+      if (v) v.textContent = "VERSION " + a.updName;
       const wn = $("wn-version");
-      if (wn) wn.textContent = "Version " + a.versionName;
+      if (wn) wn.textContent = "VERSION " + a.updName;
     }
+    const sha = $("sha");
+    if (sha && /^[a-f0-9]{64}$/.test(a.updSha || "")) {
+      sha.textContent = "SHA-256 " + a.updSha;
+      sha.hidden = false;
+    }
+    const notes = lines(a.updNotes).slice(0, 12);
+    if (notes.length) fill("whatsnew", notes.map((p) => `<li>${esc(p)}</li>`).join(""));
   } catch {
     document.querySelectorAll(".dl-link").forEach((el) => el.setAttribute("aria-disabled", "true"));
   }
 }
 
+async function history() {
+  const box = $("releases");
+  if (!box) return;
+  try {
+    const d = await stash("zrel", async () => ((await getDoc(doc(database(), "config/releases"))).data() || {}));
+    const items = Array.isArray(d.items) ? d.items : [];
+    box.innerHTML = items.length
+      ? items
+          .map((r, i) => {
+            const when = r.at ? new Date(r.at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "";
+            const list = lines(r.notes).map((l) => `<li>${esc(l)}</li>`).join("");
+            return `<article class="release rise" style="--i:${Math.min(i, 12)}"><header><h2>Version ${esc(r.name || r.code)}</h2><time>${esc(when)}</time></header>${list ? `<ul>${list}</ul>` : ""}</article>`;
+          })
+          .join("")
+      : '<p class="updated">NO RELEASES PUBLISHED YET</p>';
+  } catch {
+    box.innerHTML = '<p class="updated">COULD NOT LOAD THE CHANGELOG</p>';
+  }
+}
+
+document.querySelectorAll(".app-head > *, .facts, .shots, section.block").forEach((el, i) => {
+  el.classList.add("rise");
+  el.style.setProperty("--i", Math.min(i, 10));
+});
+
 remote();
+history();
