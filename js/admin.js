@@ -96,6 +96,7 @@ async function loadConfig() {
     $("u-notes").value = d.updNotes || "";
     $("u-url").value = d.updUrl || "";
     $("u-sha").value = d.updSha || "";
+    $("u-size").value = d.updSizeMb || "";
     $("u-force").checked = !!d.updForce;
   }
   $("a-current").textContent = d.annId ? 'Current message: "' + (d.annTitle || "") + '"' : "No message is active.";
@@ -203,7 +204,7 @@ $("u-publish").onclick = async () => {
   try {
     await saveConfig({
       updName: u.name, updCode: u.code, updNotes: u.notes, updForce: $("u-force").checked,
-      updUrl: u.url, updSha: u.sha, updAt: Timestamp.now()
+      updUrl: u.url, updSha: u.sha, updSizeMb: parseFloat($("u-size").value || "0") || 0, updAt: Timestamp.now()
     });
     const cur = await getDoc(relRef);
     const items = ((cur.exists() ? cur.data().items : null) || []).filter((i) => i.code !== u.code);
@@ -244,7 +245,7 @@ $("u-forceoff").onclick = () => setForce(false);
 $("u-remove").onclick = async () => {
   try {
     await saveConfig({ updCode: 0, updName: "", updNotes: "", updForce: false, updUrl: "", updSha: "" });
-    ["u-name", "u-code", "u-notes", "u-url", "u-sha"].forEach((i) => { $(i).value = ""; });
+    ["u-name", "u-code", "u-notes", "u-url", "u-sha", "u-size"].forEach((i) => { $(i).value = ""; });
     $("u-force").checked = false;
     say("u-out", "Update removed.", true);
     loadConfig();

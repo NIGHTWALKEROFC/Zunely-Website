@@ -47,7 +47,7 @@ img { max-width: 100%; display: block; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 26px; border-radius: 16px; border: 0;
   background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 800; font-size: 15px; cursor: pointer;
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3), 0 8px 18px color-mix(in srgb, var(--accent) 30%, transparent);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
   transition: transform 0.14s var(--spring), box-shadow 0.14s ease;
 }
 .btn:hover { transform: translateY(-1.5px); }
@@ -148,11 +148,21 @@ footer a:hover { color: var(--fg); }
 }
 
 .step-no { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 10px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font: 700 12px var(--mono); }
-.grid.steps { grid-template-columns: repeat(4, 1fr); }
+.grid.steps { grid-template-columns: repeat(3, 1fr); }
 .foot-links { display: flex; flex-wrap: wrap; gap: 16px; }
 .doc section { margin-bottom: 8px; }
 .doc ul { padding-left: 20px; }
 .doc-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 .doc-links a:hover { color: var(--fg); }
-@media (max-width: 760px) { .grid.steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .grid.steps { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .rise, .btn, .chip, .feature { animation: none; transition: none; } }
+
+.btn svg { flex: none; }
+.btn-icon { width: 50px; padding: 0; position: relative; }
+.btn-icon[data-done]::after { content: "Link copied"; position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--fg); color: var(--bg); font: 600 12px var(--sans); padding: 6px 10px; border-radius: 8px; }
+.topbar .btn-sm svg { width: 16px; height: 16px; }
+
+.note { display: flex; gap: 14px; align-items: flex-start; margin-top: 14px; padding: 18px 20px; border: 1px solid var(--line-strong); border-radius: 18px; background: var(--card); }
+.note svg { flex: none; margin-top: 2px; color: var(--accent); }
+.note strong { display: block; margin-bottom: 4px; letter-spacing: -0.02em; }
+.note p { margin: 0; color: var(--muted); font-size: 14px; max-width: none; }

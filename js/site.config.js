@@ -64,11 +64,14 @@ export const site = {
     "You can delete your account and all saved data from Settings."
   ],
   steps: [
-    { title: "Download", text: "Tap Install and download the app file to your phone." },
-    { title: "Allow the install", text: "When Android asks, allow installs from your browser or file manager. This is needed once." },
-    { title: "Sign in", text: "Continue with Google. It takes a few seconds." },
-    { title: "Pick your taste", text: "Choose languages, genres and artists, and your home screen is ready." }
+    { title: "Download the file", text: "Tap Download and save the app file. It is about the size shown next to the button." },
+    { title: "Open it and allow the install", text: "Open the file from your notifications or your Downloads folder. If Android asks for permission, follow the note below." },
+    { title: "Sign in and pick your taste", text: "Continue with Google, choose languages and artists, and your home screen is ready." }
   ],
+  installNote: {
+    title: "Android says it can\u2019t install the app?",
+    text: "This is the \u201cinstall unknown apps\u201d prompt, and it appears for any app that is not from Google Play. Tap Settings in the prompt, switch on Allow from this source for your browser or file manager, press back, and tap Install. You only do this once. After the install you can switch the permission off again."
+  },
   moreApps: [],
   donate: {
     upi: "9744250740@fam",

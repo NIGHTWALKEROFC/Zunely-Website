@@ -156,7 +156,7 @@ service cloud.firestore {
     }
 
     match /referrals/{code} {
-      allow read: if signedIn() && (resource.data.owner == request.auth.uid || isAdmin());
+      allow get: if signedIn();
       allow list: if isAdmin();
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly(['owner', 'count'])

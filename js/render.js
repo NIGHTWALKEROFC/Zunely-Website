@@ -29,6 +29,10 @@ fill("facts", site.facts.map((f) => `<div class="fact"><strong>${esc(f.top)}</st
 fill("tags", site.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join(""));
 fill("shots", site.screenshots.map((s) => `<img src="${esc(s.src)}" alt="${esc(s.alt)}" loading="lazy">`).join(""));
 fill("about-text", site.about.map((p) => `<p>${esc(p)}</p>`).join(""));
+const note = $("install-note");
+if (note && site.installNote) {
+  note.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg><div><strong>${esc(site.installNote.title)}</strong><p>${esc(site.installNote.text)}</p></div>`;
+}
 fill("steps", site.steps.map((st, i) => `<article class="feature"><h3><span class="step-no">${i + 1}</span>${esc(st.title)}</h3><p>${esc(st.text)}</p></article>`).join(""));
 fill("features", site.features.map((f) => `<article class="feature"><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></article>`).join(""));
 fill("whatsnew", site.whatsNew.map((p) => `<li>${esc(p)}</li>`).join(""));
@@ -101,8 +105,8 @@ if (share) {
       if (navigator.share) await navigator.share(data);
       else {
         await navigator.clipboard.writeText(data.url);
-        share.textContent = "Link copied";
-        setTimeout(() => (share.textContent = "Share"), 1600);
+        share.dataset.done = "1";
+        setTimeout(() => delete share.dataset.done, 1600);
       }
     } catch {}
   });
@@ -138,7 +142,10 @@ function lines(text) {
 
 async function remote() {
   try {
-    const a = await stash("zcfg", async () => ((await getDoc(doc(database(), "config/app"))).data() || {}));
+    const a = await stash("zcfg", async () => {
+      const d = (await getDoc(doc(database(), "config/app"))).data() || {};
+      return { ...d, updAt: d.updAt && d.updAt.toMillis ? d.updAt.toMillis() : 0, annExpiresAt: 0 };
+    });
     const url = isHttps(a.updUrl) ? a.updUrl : "";
     document.querySelectorAll(".dl-link").forEach((el) => {
       if (url) {
@@ -153,7 +160,12 @@ async function remote() {
     });
     if (a.updName) {
       const v = $("ver");
-      if (v) v.textContent = "VERSION " + a.updName;
+      if (v) {
+        const parts = ["VERSION " + a.updName];
+        if (a.updSizeMb > 0) parts.push(Number(a.updSizeMb).toFixed(1) + " MB");
+        if (a.updAt > 0) parts.push(new Date(a.updAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }));
+        v.textContent = parts.join("  \u00b7  ");
+      }
       const wn = $("wn-version");
       if (wn) wn.textContent = "VERSION " + a.updName;
     }
